@@ -9,17 +9,12 @@ import { cn } from "@/lib/utils";
 
 interface MovieRowProps {
     title: string;
-    fetcher: () => Promise<Movie[]>;
+    movies: Movie[];
 }
 
-export default function MovieRow({ title, fetcher }: MovieRowProps) {
+export default function MovieRow({ title, movies }: MovieRowProps) {
     const rowRef = useRef<HTMLDivElement>(null);
     const [isMoved, setIsMoved] = useState(false);
-    const [movies, setMovies] = useState<Movie[]>([]);
-
-    useEffect(() => {
-        fetcher().then(setMovies);
-    }, [fetcher]);
 
     const handleClick = (direction: "left" | "right") => {
         setIsMoved(true);

@@ -12,18 +12,36 @@ import {
 
 export const dynamic = 'force-dynamic';
 
-export default function Home() {
+export default async function Home() {
+  const [
+    trending,
+    topRated,
+    action,
+    comedy,
+    horror,
+    romance,
+    documentaries,
+  ] = await Promise.all([
+    fetchTrending(),
+    fetchTopRated(),
+    fetchActionMovies(),
+    fetchComedyMovies(),
+    fetchHorrorMovies(),
+    fetchRomanceMovies(),
+    fetchDocumentaries(),
+  ]);
+
   return (
     <main className="relative min-h-screen bg-black lg:h-[140vh] overflow-x-hidden">
       <HeroBanner />
       <div className="pb-40 space-y-8 md:space-y-16 -mt-32 relative z-10 pl-4 md:pl-8">
-        <MovieRow title="Trending Now" fetcher={fetchTrending} />
-        <MovieRow title="Top Rated" fetcher={fetchTopRated} />
-        <MovieRow title="Action Thrillers" fetcher={fetchActionMovies} />
-        <MovieRow title="Comedies" fetcher={fetchComedyMovies} />
-        <MovieRow title="Scary Movies" fetcher={fetchHorrorMovies} />
-        <MovieRow title="Romance Movies" fetcher={fetchRomanceMovies} />
-        <MovieRow title="Documentaries" fetcher={fetchDocumentaries} />
+        <MovieRow title="Trending Now" movies={trending} />
+        <MovieRow title="Top Rated" movies={topRated} />
+        <MovieRow title="Action Thrillers" movies={action} />
+        <MovieRow title="Comedies" movies={comedy} />
+        <MovieRow title="Scary Movies" movies={horror} />
+        <MovieRow title="Romance Movies" movies={romance} />
+        <MovieRow title="Documentaries" movies={documentaries} />
       </div>
     </main>
   );
